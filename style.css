@@ -1,0 +1,40 @@
+/* soccery.online: the game is the page. The colours are the game's own signs (scripts/sign.gd). */
+:root, :root:root { --paper: #043953; --ink: #fff8de; --dim: #b9cfca; --hair: #2b6474; --accent: #49f1b3; --gold: #ffda32; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 var(--text); overflow: hidden; }
+a { color: inherit; }
+canvas { position: fixed; inset: 0; display: block; outline: none; touch-action: none; }
+
+/* a few words on a sign like the game's own, for the first moments; they never catch the hand */
+.words { position: fixed; left: max(24px, env(safe-area-inset-left)); top: max(20px, env(safe-area-inset-top)); width: 17.5rem; padding: 13px 18px 14px; border-radius: 22px; background: rgb(8 40 64 / .93); pointer-events: none; transition: opacity 1s, transform 1s; }
+.words.said { opacity: 0; transform: translateY(-10px); }
+.words h1 { margin: 0; font: 750 1.2rem/1.1 var(--display); letter-spacing: -.02em; color: var(--gold); }
+.words p { margin: 5px 0 0; font-size: 14.5px; line-height: 1.4; }
+.wide { position: fixed; right: max(24px, env(safe-area-inset-right)); top: max(18px, env(safe-area-inset-top)); width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 15px; background: rgb(8 40 64 / .93); color: var(--ink); cursor: pointer; }
+.wide:focus-visible { outline: none; }
+.wide svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.wide::after { content: ""; position: absolute; bottom: 7px; width: 0; height: 1.5px; background: currentColor; transition: width .3s; }
+.wide:hover::after, .wide:focus-visible::after { width: 22px; }
+.wide[hidden] { display: none; }
+
+/* on its way: a golden line that grows with what has arrived */
+.arriving { position: fixed; inset: 0; display: grid; place-content: center; justify-items: start; gap: 18px; padding: 24px; background: var(--paper); transition: opacity .7s; }
+.arriving.gone { opacity: 0; pointer-events: none; }
+.arriving svg { width: min(520px, 82vw); height: auto; overflow: visible; }
+.arriving path { fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.arriving path.whole { opacity: .16; }
+.arriving p { margin: 0; font: 500 14px/1.5 var(--mono); color: var(--dim); min-height: 3em; max-width: min(520px, 82vw); }
+.arriving b { font: 750 clamp(2.6rem, 9vw, 4.4rem)/1 var(--display); letter-spacing: -.035em; color: var(--ink); }
+
+@media (max-aspect-ratio: 1/1) {
+  .words { left: 20px; right: 20px; width: auto; top: auto; bottom: calc(max(0px, env(safe-area-inset-bottom)) + 86px); text-align: center; }
+  .words.said { transform: translateY(10px); }
+  .wide { display: none; }
+}
+@media (max-height: 560px) and (min-aspect-ratio: 1/1) { .words { width: 14rem; } .words h1 { display: none; } .words p { margin: 0; font-size: 13px; } }
+
+/* the page that isn't there */
+.page-404 { overflow: auto; }
+.lost { min-height: 100%; display: grid; place-content: center; gap: 14px; padding: 24px; }
+.lost h1 { margin: 0; font: 750 clamp(2.4rem, 8vw, 4rem)/1 var(--display); letter-spacing: -.03em; }
+.lost p { margin: 0; }
